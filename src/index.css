@@ -2,68 +2,196 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  :root {
+    --cf-surface-primary: #292929;
+    --cf-surface-secondary: #1e1e1e;
+    --cf-surface-light: #f1f1f1;
+    --cf-surface-card: #ffffff;
+    --cf-surface-cobalt: rgba(14, 28, 116, 0.85);
+    --cf-surface-ember: rgba(207, 83, 17, 0.84);
+    --cf-surface-pill: #111111;
 
+    --cf-text-primary: #ffffff;
+    --cf-text-inverse: #111111;
+    --cf-text-muted: #7c7c7c;
+    --cf-text-accent: #15b2e5;
 
+    --cf-font-display: 'Space Grotesk', 'Syne', 'Noto Sans KR', sans-serif;
+    --cf-font-sans: 'Space Grotesk', 'Noto Sans KR', system-ui, sans-serif;
+    --cf-font-korean: 'Noto Sans KR', 'Space Grotesk', sans-serif;
+  }
 
-.page2{
-    position: relative;
-    height: 100vh;
-    width: 100%;
-    /* background-color:#292929; */
-    
-    
- }
- 
- 
- 
- .page2 #text{
-     position: absolute;
-     display: flex;
-     align-items: center;
-     justify-content: space-between;
-     color: #FFF;
-     height: 60%;
-     width: 100%;
-     top: 50%;
-     left: 50%;
-     transform: translate(-50%,-50%);
-     padding: 10px 80px;
-     z-index: -1;
- 
- }
- 
- 
- .page2 #text #right{
-     
-     margin-top: 2px;
-     font-size: 12px;
-     font-weight: 100;
-     text-align:left;
-     align-self: baseline;
- }
- 
- .page2 #right h1{
-     margin-top: 25px;
-     font-size:  44px;
- }
- 
- .page2 #text #left{
-    
-     display: flex;
-     flex-direction: column;
-     align-self: self-end;
-     margin-bottom: 50px;
-     font-size: 12px;
-     text-align: right;
-     gap: 20px;
-     
- }
- 
- .page2 #left h1{
-     
-     font-size: 44px;
-     text-transform: uppercase;
-     
- }
-  
- 
+  html {
+    font-family: var(--cf-font-sans);
+    background-color: var(--cf-surface-primary);
+    color: var(--cf-text-primary);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .cf-eyebrow {
+    font-family: var(--cf-font-sans);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.22em;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  .cf-heading-lg {
+    font-family: var(--cf-font-display);
+    font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .cf-heading-md {
+    font-family: var(--cf-font-display);
+    font-size: clamp(1.85rem, 3.4vw, 3.125rem);
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .cf-body-en {
+    font-family: var(--cf-font-sans);
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    letter-spacing: 0.04em;
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+
+  .cf-body-kr {
+    font-family: var(--cf-font-korean);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    letter-spacing: 0;
+    font-weight: 400;
+  }
+
+  .cf-marquee-text {
+    font-family: var(--cf-font-display);
+    font-size: clamp(2.75rem, 7vw, 6.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .cf-hero-marquee {
+    font-family: var(--cf-font-display);
+    font-size: clamp(3.5rem, 11.5vw, 11rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-weight: 300;
+    text-transform: uppercase;
+  }
+}
+
+@layer utilities {
+  .text-stroke-white {
+    -webkit-text-stroke: 1.25px #ffffff;
+    color: transparent;
+  }
+
+  .text-stroke-white-thin {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.55);
+    color: transparent;
+  }
+
+  .text-stroke-dark {
+    -webkit-text-stroke: 1.2px #111111;
+    color: transparent;
+  }
+
+  .pause-on-hover:hover .animate-marquee-left,
+  .pause-on-hover:hover .animate-marquee-left-fast,
+  .pause-on-hover:hover .animate-marquee-right,
+  .pause-on-hover:hover .animate-marquee-slider {
+    animation-play-state: paused;
+  }
+
+  .cf-spin-slow {
+    animation: cfSpinSlow 10s linear infinite;
+    will-change: transform;
+  }
+
+  .cf-spin-reverse-slow {
+    animation: cfSpinReverseSlow 6s linear infinite;
+    will-change: transform;
+  }
+
+  .cf-marquee-left {
+    animation: cfMarqueeLeft 50s linear infinite;
+    will-change: transform;
+  }
+
+  .cf-marquee-right {
+    animation: cfMarqueeRight 50s linear infinite;
+    will-change: transform;
+  }
+
+  .cf-cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 750px;
+  }
+}
+
+@keyframes cfMarqueeLeft {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes cfMarqueeRight {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes cfSpinSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cfSpinReverseSlow {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-left-fast,
+  .animate-marquee-right,
+  .animate-marquee-slider,
+  .animate-float-slow,
+  .cf-marquee-left,
+  .cf-marquee-right,
+  .cf-spin-slow,
+  .cf-spin-reverse-slow {
+    animation: none !important;
+  }
+}
